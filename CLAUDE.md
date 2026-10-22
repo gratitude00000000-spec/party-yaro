@@ -294,6 +294,16 @@ www.okinawa-party-yarou.com → Vercel 本番（生産）
 | 用途別ガイド | rzz2xvh4803 |
 | 幹事向けノウハウ | 9w24k-ma59w |
 
+**Step 1.5：記事生成前に必ず確認する2点**
+記事本文を生成する前に、以下をユーザーに確認する（両方まとめて1回で聞く）：
+
+1. **アイキャッチ画像**：「アイキャッチはどの画像を使いますか？（提携店舗使用写真フォルダのファイル名を教えてください）」
+2. **外部リンク**：「記事内に外部リンク（提携店舗サイトなど）を入れますか？入れる場合はURLを教えてください」
+
+→ 両方の回答をもらってから記事本文・body生成に進む。
+→ 外部リンクがある場合は `style="color:#E8001C;text-decoration:underline;font-weight:600;"` + `target="_blank" rel="noopener noreferrer"` を必ず付与する。
+→ 画像の指定がない場合はStep 2をスキップし、eyecatchなしで投稿する。
+
 **Step 2：画像アップロード（添付がある場合）**
 ```javascript
 // Node.js で実行
@@ -301,7 +311,7 @@ const {createManagementClient} = require('microcms-js-sdk');
 const fs = require('fs');
 const c = createManagementClient({
   serviceDomain: 'party-yarou',
-  apiKey: 'gRn9ZcUDAoZzLqdKC0phmuP32bOKvT2kV1dE'
+  apiKey: process.env.MICROCMS_API_KEY  // .env.local にのみ記載。Gitには入れない
 });
 const file = fs.readFileSync('画像パス');
 const blob = new Blob([file], {type:'image/jpeg'});
@@ -312,7 +322,7 @@ const result = await c.uploadMedia({data: blob, name: 'slug-eyecatch.jpg'});
 **Step 3：microCMS POST（下書き作成）**
 ```
 POST https://party-yarou.microcms.io/api/v1/guidearticles
-X-MICROCMS-API-KEY: gRn9ZcUDAoZzLqdKC0phmuP32bOKvT2kV1dE
+X-MICROCMS-API-KEY: $MICROCMS_API_KEY  # 環境変数 MICROCMS_API_KEY を使う（.env.local にのみ記載。Gitには入れない）
 ```
 送信フィールド：`title` / `slug` / `description` / `category` / `body` / `eyecatch`（URLを文字列で）
 
@@ -320,14 +330,20 @@ X-MICROCMS-API-KEY: gRn9ZcUDAoZzLqdKC0phmuP32bOKvT2kV1dE
 ```
 PATCH https://party-yarou.microcms.io/api/v1/guidearticles/{id}
 ```
-送信フィールド：`seoDescription`
+送信フィールド：`seoDescription` / `eyecatch`（画像がある場合）/ bodyへのFAQ追記
+
+**FAQの追記ルール（必須）**
+- `faq` 専用フィールドはAPIスキーマに存在しないため、**bodyの末尾にHTML形式で追記**する
+- 形式：`<h2>よくある質問（FAQ）</h2><dl><dt>Q.〜</dt><dd>〜</dd>...</dl>`
+- FAQは**記事テーマに合わせて毎回内容を変える**（汎用的な質問を使い回さない）
+- 6問。AIに選ばれやすいテーマ固有の質問を生成する
 
 **Step 5：完了報告**
 - microCMSのURL（`https://party-yarou.microcms.io/apis/guidearticles/{id}`）を表示
 - 「公開ボタンを押すとHPに反映されます」と伝える
 
 ### 注意事項
-- `faq` フィールドはmicroCMS側で未対応のため、投稿後に手動で入力する
+- FAQはbody末尾に自動追記する（Step 4で実施）
 - `ogImage` フィールドIDは未確定のため、eyecatchと同じ画像を手動で設定する
 - 画像添付がない場合はStep 2をスキップし、eyecatchなしで投稿する
 - 記事は必ず**下書き状態**で投稿する（公開はユーザーが行う）
