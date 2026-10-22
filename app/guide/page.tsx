@@ -5,7 +5,7 @@ import LineCta from '@/components/LineCta';
 import Breadcrumb from '@/components/Breadcrumb';
 import GuideListClient from '@/components/GuideListClient';
 
-export const revalidate = 3600; // ISR: 1時間ごとに再取得
+export const revalidate = 60; // ISR: 1分ごとに再取得
 
 export const metadata: Metadata = {
   title: '会場探しガイド | 沖縄の貸切パーティー・二次会・忘年会完全ガイド',

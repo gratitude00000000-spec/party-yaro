@@ -7,7 +7,7 @@ import { getAllSlugs, getGuideBySlug, getRelatedGuides } from '@/lib/guide-api';
 import Breadcrumb from '@/components/Breadcrumb';
 import LineCta from '@/components/LineCta';
 
-export const revalidate = 3600; // ISR: 1時間ごとに再取得
+export const revalidate = 60; // ISR: 1分ごとに再取得
 export const dynamicParams = true; // 新記事はオンデマンド生成
 
 type Props = { params: { slug: string } };
