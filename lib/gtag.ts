@@ -47,3 +47,12 @@ export function trackSearchClick() {
     });
   }
 }
+
+export function trackCTAClick(ctaName: string, location: string) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'cta_click', {
+      event_category: 'CTA',
+      event_label: `${ctaName}_${location}`,
+    });
+  }
+}

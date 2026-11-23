@@ -14,6 +14,7 @@ import VenueCard from '@/components/VenueCard';
 import LineBanner from '@/components/LineBanner';
 import LineLink from '@/components/LineLink';
 import FaqAccordion from '@/components/FaqAccordion';
+import { TrackedLink } from '@/components/TrackedLink';
 
 const popularTags = [
   { label: '結婚式二次会', href: '/wedding-afterparty' },
@@ -188,14 +189,16 @@ export default function HomePage() {
               <MessageCircle size={22} strokeWidth={2.5} />
               LINEで無料相談する
             </LineLink>
-            <Link
+            <TrackedLink
               href="/search"
+              ctaName="search"
+              location="home_hero"
               className="flex items-center justify-center gap-3 bg-white/15 border border-white/30 text-white font-bold text-base rounded-2xl py-4 lg:py-5 lg:px-8 backdrop-blur-sm active:scale-95 transition-transform"
             >
               <Search size={20} />
               会場を検索する
               <ChevronRight size={18} />
-            </Link>
+            </TrackedLink>
           </div>
 
           {/* PC 用 電話番号 */}
@@ -279,8 +282,10 @@ export default function HomePage() {
             シーン別<span>会場ガイド</span>
           </h2>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-            <Link
+            <TrackedLink
               href="/wedding-afterparty"
+              ctaName="wedding"
+              location="home_scenes"
               className="flex items-center gap-4 bg-gradient-to-r from-red-50 to-pink-50 border border-red-100 rounded-2xl p-4 hover:border-primary transition-colors active:scale-[0.98]"
             >
               <span className="text-3xl shrink-0">💍</span>
@@ -289,9 +294,11 @@ export default function HomePage() {
                 <p className="text-xs text-gray-500 mt-0.5">費用相場・選び方・おすすめ会場</p>
               </div>
               <ChevronRight size={16} className="text-primary ml-auto shrink-0" />
-            </Link>
-            <Link
+            </TrackedLink>
+            <TrackedLink
               href="/wedding-afterparty/naha"
+              ctaName="wedding_naha"
+              location="home_scenes"
               className="flex items-center gap-4 bg-gradient-to-r from-red-50 to-pink-50 border border-red-100 rounded-2xl p-4 hover:border-primary transition-colors active:scale-[0.98]"
             >
               <span className="text-3xl shrink-0">🗺️</span>
@@ -300,7 +307,7 @@ export default function HomePage() {
                 <p className="text-xs text-gray-500 mt-0.5">ゆいレール駅徒歩圏内の会場多数</p>
               </div>
               <ChevronRight size={16} className="text-primary ml-auto shrink-0" />
-            </Link>
+            </TrackedLink>
           </div>
         </div>
       </section>
@@ -314,10 +321,10 @@ export default function HomePage() {
             <h2 className="section-title">
               今月のおすすめ<span>会場</span>
             </h2>
-            <Link href="/venues" className="flex items-center gap-1 text-primary text-sm font-bold">
+            <TrackedLink href="/venues" ctaName="venue_list" location="home_featured" className="flex items-center gap-1 text-primary text-sm font-bold">
               すべて見る
               <ChevronRight size={16} />
-            </Link>
+            </TrackedLink>
           </div>
 
           {/* スマホ:1列 / PC:2列グリッド */}
@@ -327,13 +334,15 @@ export default function HomePage() {
             ))}
           </div>
 
-          <Link
+          <TrackedLink
             href="/venues"
+            ctaName="venue_all"
+            location="home_featured"
             className="mt-6 flex items-center justify-center gap-2 border-2 border-primary text-primary font-black rounded-2xl py-4 active:scale-95 transition-transform hover:bg-red-50"
           >
             全会場を見る
             <ArrowRight size={18} />
-          </Link>
+          </TrackedLink>
         </div>
       </section>
 
@@ -401,13 +410,15 @@ export default function HomePage() {
             初めてご利用の方からよく寄せられる質問です。
           </p>
           <FaqAccordion items={topFaqs} />
-          <Link
+          <TrackedLink
             href="/faq"
+            ctaName="faq_all"
+            location="home_faq"
             className="mt-6 flex items-center justify-center gap-2 text-primary font-bold text-sm border border-primary rounded-xl py-3 hover:bg-red-50 transition-colors"
           >
             よくある質問をすべて見る
             <ChevronRight size={16} />
-          </Link>
+          </TrackedLink>
         </div>
       </section>
 
