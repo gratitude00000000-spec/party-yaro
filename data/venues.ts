@@ -1,4 +1,5 @@
 import type { Venue } from '@/lib/types';
+import { isFeaturedNow } from '@/lib/venueUtils';
 
 export const LINE_URL = 'https://line.me/ti/p/@381ivfov';
 export const PHONE = '098-975-5682';
@@ -1126,12 +1127,88 @@ export const venues: Venue[] = [
     ],
     isFeatured: false,
   },
+  {
+    id: '37',
+    name: 'Bar NYAGO',
+    slug: 'nyago-naha',
+    area: '那覇',
+    address: '沖縄県那覇市松山1-14-20 2F',
+    capacityMin: 50,
+    capacityMax: 70,
+    priceText: '¥5,000〜 / 1名（飲み放題込）',
+    description:
+      '那覇・松山の貸切対応バー。上質な大人の空間で、高級バークオリティの飲み放題ラインナップを楽しめます。立食で50〜70名の結婚式二次会や会社の宴会に対応します。',
+    images: ['/venues/nyago-naha-1.jpg'],
+    tags: ['貸切OK', '那覇', '飲み放題', '結婚式二次会'],
+    facilities: ['貸切OK', '飲み放題'],
+    scenes: ['結婚式二次会', '歓送迎会', '忘年会', '新年会', '同窓会', '会社イベント'],
+    access: 'ゆいレール「県庁前駅」北口より徒歩8分 / 那覇市松山',
+    mapUrl: 'https://maps.google.com/?q=那覇市松山1-14-20',
+    lineUrl: LINE_URL,
+    phone: PHONE,
+    recommendedPoint:
+      '一番の魅力は、高級バークオリティの飲み放題ラインナップ。落ち着いた上質な空間なので、お酒にこだわりたい大人の二次会や会社の宴会におすすめです。',
+    faq: [
+      {
+        question: '何名から貸切できますか？',
+        answer: '50名から、立食で最大70名まで対応しています。',
+      },
+      {
+        question: '料金はいくらですか？',
+        answer: '1名5,000円からで、飲み放題込みです。詳しいプランはぱーてぃー野郎のスタッフにLINEでご確認ください。',
+      },
+      {
+        question: '二次会の幹事サポートはありますか？',
+        answer: 'ぱーてぃー野郎の専任スタッフが、会場選びから当日の流れまで無料でサポートします。お気軽にLINEでご相談ください。',
+      },
+    ],
+    isFeatured: true,
+    featuredUntil: '2027-01-23T00:00:00+09:00',
+  },
+  {
+    id: '38',
+    name: 'ACOUTE',
+    slug: 'acoute-kumoji',
+    area: '那覇',
+    address: '沖縄県那覇市久茂地3丁目11-17 新星産業ビル 4F',
+    capacityMin: 50,
+    capacityMax: 100,
+    priceText: '¥3,000〜 / 1名（飲み放題込）',
+    description:
+      '那覇・久茂地の貸切対応ダイニングバー。綺麗な内装の大人の空間で、多彩なフードを楽しめます。着席80名・立食100名まで対応し、結婚式二次会や同窓会におすすめです。',
+    images: ['/venues/acoute-kumoji-1.jpg'],
+    tags: ['100名以上', '貸切OK', '那覇', '飲み放題', '結婚式二次会'],
+    facilities: ['貸切OK', '飲み放題', 'プロジェクター', '音響', 'カラオケ', '深夜OK'],
+    scenes: ['結婚式二次会', '歓送迎会', '忘年会', '新年会', '同窓会', '会社イベント'],
+    access: 'ゆいレール「県庁前駅」より徒歩5分 / 久茂地エリア',
+    mapUrl: 'https://maps.google.com/?q=那覇市久茂地3-11-17+新星産業ビル',
+    lineUrl: LINE_URL,
+    phone: PHONE,
+    recommendedPoint:
+      '綺麗な内装の大人の空間と、ラインナップ豊富なフードが魅力。県庁前駅から徒歩5分で、プロジェクター・音響・カラオケ・ダーツを備え、最大100名の立食パーティーに対応します。',
+    faq: [
+      {
+        question: '何名まで利用できますか？',
+        answer: '貸切は50名から承ります。着席は最大80名、立食は最大100名です。',
+      },
+      {
+        question: '深夜まで利用できますか？',
+        answer: '通常営業は翌4時まで、金・土・祝前日は翌5時までです。貸切の時間はぱーてぃー野郎のスタッフにLINEでご確認ください。',
+      },
+      {
+        question: '二次会の幹事サポートはありますか？',
+        answer: 'ぱーてぃー野郎の専任スタッフが、会場選びから当日の流れまで無料でサポートします。お気軽にLINEでご相談ください。',
+      },
+    ],
+    isFeatured: true,
+    featuredUntil: '2027-01-23T00:00:00+09:00',
+  },
 ];
 
 export const getVenueBySlug = (slug: string): Venue | undefined =>
   venues.find((v) => v.slug === slug);
 
-export const getFeaturedVenues = (): Venue[] => venues.filter((v) => v.isFeatured);
+export const getFeaturedVenues = (): Venue[] => venues.filter((v) => isFeaturedNow(v));
 
 export const filterVenues = (params: {
   area?: string;

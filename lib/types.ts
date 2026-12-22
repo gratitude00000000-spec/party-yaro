@@ -24,6 +24,7 @@ export type Venue = {
   recommendedPoint: string;
   faq: VenueFaq[];
   isFeatured: boolean;
+  featuredUntil?: string;
   instagramUrl?: string;
   websiteUrl?: string;
   mapEmbedUrl?: string;

@@ -1,5 +1,6 @@
 'use client';
 
+import { isFeaturedNow } from '@/lib/venueUtils';
 import { useState, useMemo, useEffect } from 'react';
 import { Filter, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import VenueCard from '@/components/VenueCard';
@@ -87,7 +88,7 @@ export default function VenueListClient({ venues, initialArea, initialScene, ini
 
   // 実在店舗優先ソート: isFeatured → 店舗名あり → 店舗名なし
   const nahaSorted = useMemo(() => {
-    const rank = (v: Venue) => (v.isFeatured ? 0 : v.name.trim() ? 1 : 2);
+    const rank = (v: Venue) => (isFeaturedNow(v) ? 0 : v.name.trim() ? 1 : 2);
     return [...filtered].sort((a, b) => rank(a) - rank(b));
   }, [filtered]);
 

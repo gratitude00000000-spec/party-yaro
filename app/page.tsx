@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+export const revalidate = 3600; // おすすめ会場の掲載期限を反映する
+
 export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.okinawa-party-yarou.com',

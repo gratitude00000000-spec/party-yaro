@@ -19,3 +19,7 @@ export function getVenueImageAlt(venue: Venue, photoIndex = 0): string {
 
   return photoIndex > 0 ? `${base}・写真${photoIndex + 1}` : base;
 }
+
+export function isFeaturedNow(venue: Venue): boolean {
+  return venue.isFeatured && (!venue.featuredUntil || Date.now() < Date.parse(venue.featuredUntil));
+}
