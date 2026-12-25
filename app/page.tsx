@@ -38,7 +38,7 @@ const steps = [
   {
     no: '02',
     title: '候補会場をご提案',
-    desc: '600件以上の実績から、あなたの条件に合った会場を複数ご提案します。',
+    desc: '1000件以上の実績から、あなたの条件に合った会場を複数ご提案します。',
   },
   {
     no: '03',
@@ -119,7 +119,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-3">
               <Star size={12} className="text-yellow-400 fill-yellow-400" />
               <span className="text-white text-xs font-bold">
-                イベント案内実績 <span className="font-outfit font-bold text-sm">600以上</span>件
+                イベント案内実績 <span className="font-outfit font-bold text-sm">1000件以上</span>
               </span>
               <Star size={12} className="text-yellow-400 fill-yellow-400" />
             </div>
@@ -384,7 +384,7 @@ export default function HomePage() {
             <div className="lg:flex lg:gap-8">
               {[
                 '相談・紹介・内覧手配すべて無料',
-                '沖縄600件以上のイベント案内実績',
+                '沖縄1000件以上のイベント案内実績',
                 '県内優良店舗のみ案内',
               ].map((item) => (
                 <div key={item} className="flex items-start gap-2 mb-2 last:mb-0 lg:mb-0">

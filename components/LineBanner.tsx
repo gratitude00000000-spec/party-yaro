@@ -19,7 +19,7 @@ export default function LineBanner() {
           <span className="text-[#06C755]">LINEで気軽に相談</span>を
         </h2>
         <p className="text-gray-300 text-sm mb-6 leading-relaxed">
-          沖縄600件以上の実績があるスタッフが<br />
+          沖縄1000件以上の実績があるスタッフが<br />
           あなたの条件に合った会場を無料でご提案します
         </p>
 
